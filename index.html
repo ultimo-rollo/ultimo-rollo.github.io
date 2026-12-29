@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f3f2">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>El último rollo</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect y='6' width='32' height='21' rx='3' fill='%23d63a8e'/><circle cx='16' cy='17' r='7' fill='%23191512'/></svg>">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<main id="cargando" class="pantalla centro"><p>Cargando el rollo…</p></main>
+
+<main id="aviso" class="pantalla centro" hidden>
+  <h1 id="aviso-titulo"></h1>
+  <p id="aviso-texto"></p>
+  <button id="aviso-boton" class="boton" hidden>Probar de nuevo</button>
+</main>
+
+<main id="entrada" class="pantalla" hidden>
+  <h1><img src="logo.webp" alt="El último rollo" width="1000" height="701"></h1>
+  <p class="bajada"><b class="n-disparos"></b> fotos, sin verlas ni repetirlas. Se revelan el <span class="cuando"></span>.</p>
+  <form id="form-entrar">
+    <label for="nombre" class="oculto">Tu nombre</label>
+    <input id="nombre" placeholder="Tu nombre" maxlength="24" autocomplete="given-name" required>
+    <fieldset>
+      <legend class="oculto">Tu película</legend>
+      <label><input type="radio" name="pelicula" value="color" checked><span>Color</span></label>
+      <label><input type="radio" name="pelicula" value="byn"><span>Blanco y negro</span></label>
+    </fieldset>
+    <p class="error" role="alert"></p>
+    <button id="soy-yo" type="button" class="boton claro" hidden>Soy yo, seguir con mi rollo</button>
+    <button class="boton">Empezar</button>
+  </form>
+  <p class="chico">Al terminar, cualquiera con el link va a poder ver las fotos.</p>
+</main>
+
+<main id="camara" class="pantalla" hidden>
+  <header>
+    <img class="logo" src="logo-chico.webp" alt="El último rollo">
+    <span id="medianoche"></span>
+  </header>
+  <div id="visor">
+    <video id="video" autoplay playsinline muted></video>
+    <div id="cortina"></div>
+    <div id="sin-camara" hidden>
+      <p>No pudimos abrir la cámara. Dale permiso en el navegador. Si abriste el link dentro de Instagram u otra app, abrilo en Safari o Chrome.</p>
+      <button id="reintentar" class="boton">Probar de nuevo</button>
+      <label class="enlace">Usar la cámara del celular<input id="archivo" type="file" accept="image/*" capture="environment"></label>
+    </div>
+    <div id="fin" hidden><h2>Se terminó el rollo</h2><p>Las fotos se revelan el <span class="cuando"></span>.</p></div>
+  </div>
+  <div class="controles">
+    <button id="flash" aria-pressed="false">Flash <b>no</b></button>
+    <button id="disparador" aria-label="Sacar foto"></button>
+    <p id="contador"><span id="restan" class="recortes"></span></p>
+  </div>
+  <footer><button id="girar">Girar cámara</button><span id="cola" role="status"></span><button id="ir-galeria">Galería</button></footer>
+</main>
+
+<main id="galeria" class="pantalla" hidden>
+  <header><h1><img class="logo" src="logo-chico.webp" alt="El último rollo"></h1><button id="ir-camara" class="enlace">Volver a la cámara</button></header>
+  <section id="cerrada" hidden>
+    <p>Las fotos se están revelando. Faltan:</p>
+    <p id="cuenta" class="recortes"></p>
+    <p>Se abren el <span class="cuando"></span>.</p>
+  </section>
+  <section id="abierta" hidden>
+    <div class="filtro"><label for="quien">Fotos de</label><select id="quien"></select></div>
+    <p id="vacia" hidden>Todavía no llegó ninguna foto.</p>
+    <div id="contactos"></div>
+  </section>
+</main>
+
+<main id="panel" class="pantalla" hidden>
+  <h1>Panel</h1>
+  <form id="form-clave">
+    <label for="clave">Clave del panel</label>
+    <input id="clave" type="password" autocomplete="current-password" required>
+    <p class="error" role="alert"></p>
+    <button class="boton">Entrar</button>
+  </form>
+  <div id="panel-datos" hidden>
+    <div id="qr"></div>
+    <button id="compartir" class="boton">Compartir link</button>
+    <h2>Revelado</h2>
+    <p id="panel-estado"></p>
+    <form id="form-fecha"><label for="fecha">Fecha y hora</label><input id="fecha" type="datetime-local" required><button class="boton claro">Guardar</button></form>
+    <button id="revelar" class="boton claro">Revelar ahora</button>
+    <h2>Cámaras <span id="total"></span></h2>
+    <ul id="lista"></ul>
+    <a id="drive" class="enlace" target="_blank" rel="noopener">Abrir la carpeta en Drive</a>
+  </div>
+</main>
+
+<dialog id="ampliada">
+  <img id="grande" alt="">
+  <p id="credito"></p>
+  <div><button id="guardar" class="boton" disabled>Guardar</button><button id="cerrar" class="boton claro">Cerrar</button></div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
